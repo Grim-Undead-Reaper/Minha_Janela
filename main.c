@@ -25,9 +25,6 @@ int main(){
 
   while (!done) {
     SDL_Event event;
-  
-    SDL_SetRenderDrawColor(renderer, 255, 0, 0, SDL_ALPHA_OPAQUE);
-    SDL_RenderLine(renderer, 0, 0, 640, 480);
     SDL_RenderPresent(renderer);
     
     while (SDL_PollEvent(&event)) {

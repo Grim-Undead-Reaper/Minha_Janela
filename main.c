@@ -54,3 +54,15 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event) {
   return SDL_APP_CONTINUE;
 }
 
+SDL_AppResult SDL_AppIterate(void *appstate) {
+
+  int w = 0; h = 0;
+  SDL_FRect dst;
+  const float scale = 4.0f
+
+  SDL_GetRenderOutputSize(renderer, &w, &h);
+  SDL_SetRenderScale(renderer, scale, scale);
+  SDL_GetTextureSize(texture, &dst.w, &dst.h);
+  dst.x = ((w / scale) - dst.w) / 2;
+  dst.y = ((h / scale) - dst.h) / 2;
+}

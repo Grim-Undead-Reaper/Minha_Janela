@@ -8,4 +8,25 @@ static SDL_Renderer *renderer = NULL;
 static SDL_Texture *texture = NULL;
 static TTF_Font *font = NULL;
 
+SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[]){
 
+  SDL_Color color = {255, 255, 255, SDL_ALPHA_ALPAQUE};
+  SDL_Surface *text;
+
+  if (!SDL_CreateWindowAndRenderer("Hello World", 800, 600, &window, &renderer)) {
+    SDL_Log("Couldn't create window and renderer: %s\n", SDL_GetError());
+    return SDL_APP_FAILURE;
+  }
+
+  if (!TTF_Init()) {
+    SDL_Log("Couldn't initialize SDL_tff: %s\n: ", SDL_GetError());
+    return SDL_APP_FAILURE;
+  }
+
+  font = TTF_OpenFont("fonts/Myfont.ttf", 18.0f);
+  
+  if (!font) { 
+    SDL_Log("Couldn't open font: %s\n", SDL_GetError());
+    return SDL_APP_FAILURE;
+  }
+}

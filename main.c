@@ -65,4 +65,11 @@ SDL_AppResult SDL_AppIterate(void *appstate) {
   SDL_GetTextureSize(texture, &dst.w, &dst.h);
   dst.x = ((w / scale) - dst.w) / 2;
   dst.y = ((h / scale) - dst.h) / 2;
+
+  SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+  SDL_RenderClear(renderer);
+  SDL_RenderTexture(renderer, texture, NULL, &dst);
+  SDL_RenderPresent(renderer);
+
+  return SDL_APP_CONTINUE;
 }

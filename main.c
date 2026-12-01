@@ -29,4 +29,18 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[]){
     SDL_Log("Couldn't open font: %s\n", SDL_GetError());
     return SDL_APP_FAILURE;
   }
+
+  text = TTF_RendererText_Blended(font, "Hello, World!", 0, color);
+
+  if (text) {
+    texture = SDL_CreateTextureFromSurface(renderer, text);
+    SDL_DestroySurface(text);
+  }
+
+  if (!texture) {
+    SDL_Log("Couldn't create text: %s\n", SDL_GetError());
+    return SDL_APP_FAILURE;
+  }
+
+  return SDL_APP_CONTINUE;
 }

@@ -8,12 +8,14 @@ static SDL_Renderer *renderer = NULL;
 static SDL_Texture *texture = NULL;
 static TTF_Font *font = NULL;
 
+char Usertext[1024] = {0};
+
 SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[]){
 
   SDL_Color color = {255, 255, 255, SDL_ALPHA_OPAQUE};
   SDL_Surface *text;
 
-  if (!SDL_CreateWindowAndRenderer("Hello World", 800, 600, SDL_WINDOW_FULLSCREEN, &window, &renderer)) {
+  if (!SDL_CreateWindowAndRenderer("Hello World", 800, 600, 0, &window, &renderer)) {
     SDL_Log("Couldn't create window and renderer: %s\n", SDL_GetError());
     return SDL_APP_FAILURE;
   }
@@ -30,7 +32,7 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[]){
     return SDL_APP_FAILURE;
   }
 
-  text = TTF_RenderText_Blended(font, "Hello, World!", 0, color);
+  text = TTF_RenderText_Blended(font, "Hello World Again!", 0, color);
 
   if (text) {
     texture = SDL_CreateTextureFromSurface(renderer, text);
@@ -47,7 +49,7 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[]){
 
 SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event) {
 
-  if (event->type == SDL_EVENT_KEY_DOWN || event->type == SDL_EVENT_QUIT) {
+  if (event->type == SDL_EVENT_QUIT) {
     return SDL_APP_SUCCESS;
   }
 
@@ -58,13 +60,13 @@ SDL_AppResult SDL_AppIterate(void *appstate) {
 
   int w = 0, h = 0;
   SDL_FRect dst;
-  const float scale = 4.0f;
+  const float scale = 1.0f;
 
   SDL_GetRenderOutputSize(renderer, &w, &h);
   SDL_SetRenderScale(renderer, scale, scale);
   SDL_GetTextureSize(texture, &dst.w, &dst.h);
-  dst.x = ((w / scale) - dst.w) / 2;
-  dst.y = ((h / scale) - dst.h) / 2;
+  dst.x = 10;
+  dst.y = 10;
 
   SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
   SDL_RenderClear(renderer);

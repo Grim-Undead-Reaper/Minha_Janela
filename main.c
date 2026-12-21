@@ -2,13 +2,15 @@
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
 #include <SDL3_ttf/SDL_ttf.h>
+#include <stdio.h>
 
 static SDL_Window *window = NULL;
 static SDL_Renderer *renderer = NULL;
 static SDL_Texture *texture = NULL;
 static TTF_Font *font = NULL;
 
-char Usertext[1024] = {0};
+char Usertext[1024] = ">";
+bool text_input_complete = false;
 
 SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[]){
 
@@ -32,7 +34,7 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[]){
     return SDL_APP_FAILURE;
   }
 
-  text = TTF_RenderText_Blended(font, "Hello World Again!", 0, color);
+  text = TTF_RenderText_Blended(font, Usertext, 0, color);
 
   if (text) {
     texture = SDL_CreateTextureFromSurface(renderer, text);
@@ -52,6 +54,19 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event) {
   if (event->type == SDL_EVENT_QUIT) {
     return SDL_APP_SUCCESS;
   }
+  
+  SDL_Event e = *event;
+
+  if (e.type == SDL_EVENT_KEY_DOWN) {
+    if (e.key.key == SDLK_ESCAPE || e.key.key == SDLK_RETURN) {
+      SDL_StopTextInput(window);
+      text_input_complete = true;
+    }
+    
+  } else if (e.type == SDL_EVENT_TEXT_INPUT) {
+      SDL_strlcat(Usertext, e.text.text, sizeof(Usertext));
+      printf(".\n");
+    }
 
   return SDL_APP_CONTINUE;
 }

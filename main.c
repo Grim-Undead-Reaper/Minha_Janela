@@ -22,6 +22,11 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[]){
     return SDL_APP_FAILURE;
   }
 
+  if (!SDL_StartTextInput(window)) {
+    SDL_Log("Couldn't start text input: %s\n", SDL_GetError());
+    return SDL_APP_FAILURE;
+  }
+
   if (!TTF_Init()) {
     SDL_Log("Couldn't initialize SDL_tff: %s\n: ", SDL_GetError());
     return SDL_APP_FAILURE;
@@ -65,7 +70,6 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event) {
     
   } else if (e.type == SDL_EVENT_TEXT_INPUT) {
       SDL_strlcat(Usertext, e.text.text, sizeof(Usertext));
-      printf(".\n");
     }
 
   return SDL_APP_CONTINUE;
